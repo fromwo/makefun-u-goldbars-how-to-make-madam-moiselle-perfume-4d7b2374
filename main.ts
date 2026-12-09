@@ -10,6 +10,11 @@ import { join } from "node:path";
 const RECIPE =
   "Madam Moiselle, inspired: 12% top orange, mandarin, bergamot, orange blossom; 18% heart Turkish rose, jasmine, ylang ylang, mimosa; 10% base patchouli, white musk, vanilla, vetiver, tonka, opoponax in alcohol. Macerate 2 wks, shake daily. Patch-test; skip broken skin; keep dark.";
 
+const charCount = [...RECIPE].length;
+if (charCount < 1 || charCount > 280) {
+  throw new Error(`RECIPE must be 1-280 characters, got ${charCount}`);
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), RECIPE, "utf8");
